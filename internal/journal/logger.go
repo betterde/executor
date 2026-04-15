@@ -3,6 +3,7 @@ package journal
 import (
 	"os"
 
+	"github.com/betterde/executor/internal/build"
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
 )
@@ -38,7 +39,7 @@ func InitLogger() {
 		atomicLevel,
 	))
 
-	Logger = logger.Named("cdns")
+	Logger = logger.Named(build.Name)
 }
 
 func SetLevel(lvl string) error {
